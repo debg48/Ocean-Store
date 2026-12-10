@@ -1,21 +1,25 @@
 package main
 
 import (
-	"net/http"
-
+	"github.com/debg48/Ocean-Store/api/routes"
 	"github.com/gin-gonic/gin"
 )
 
+type Server struct {
+	engine       *gin.Engine
+	serverRoutes *routes.Routes
+}
+
+func NewServer() *Server {
+	s := &Server{
+		engine:       gin.Default(),
+		serverRoutes: routes.InitRoutes(),
+	}
+	s.serverRoutes.RegisterRoutes(s.engine)
+	return s
+}
+
 func main() {
-
-	r := gin.Default()
-
-	r.GET("/ping", func(c *gin.Context) {
-
-		c.JSON(http.StatusOK, gin.H{
-			"message": "pong",
-		})
-	})
-
-	r.Run()
+	server := NewServer()
+	server.engine.Run()
 }
